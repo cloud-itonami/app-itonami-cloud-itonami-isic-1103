@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-110-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic1103",
+  "ontologySha256": "9eec9733d503127e20cb2410ac92a6a2fa566fcebd6ec28a2d25c67c4302b6da",
+  "ontologyMetadataSha256": "c01152f068d9600293ec3933642247773dc5c9231b07f069e2868b4aedcb06c6",
+  "sdkTreeSha256": "cd961bbc995a1f285334605f2ff6e718ff5d508316c3a04cbca895f65e64b864",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "57944bde5f11d7fcd9a153c365cd06bdc487a45d458641bbd1ed64a4bb29a9dc"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "ebc5c0fc82a80cdad76b72ce85348f4cfbd7d7706af4f5d2856784ee1a9029c2"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "8a1f5637cafea1093ed630a16dc57e15647ecbb3778c2c323c8ce46c3d084a92"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceMaltingStage.ts",
+      "sha256": "e43246708c928ef837e7c5eef3ed02935374ee664f8be90e3cf6f3cb9a9c364d"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditEntry.ts",
+      "sha256": "7d8b2c6208d7e813c68d5e11f13ee99e0d1847378bd976e5aecb138d283d9ace"
+    },
+    {
+      "path": "sdk/ontology/actions/classifyExciseCategory.ts",
+      "sha256": "4b30f75c321acacd6b1dc91f9c576526abc0aaa4faeb43f56f8434aabe013b44"
+    },
+    {
+      "path": "sdk/ontology/actions/logGrainIntake.ts",
+      "sha256": "7a3fd2cce28c4a64e8be19967d18db64d8bbd3f93a34f5cbcd20c830b71daa3f"
+    },
+    {
+      "path": "sdk/ontology/actions/recordFermentationReading.ts",
+      "sha256": "29126922a611e3d63b3f4dec5bc7e12bb69c52347090f6938b7727977efa64dd"
+    },
+    {
+      "path": "sdk/ontology/actions/submitQualityInspection.ts",
+      "sha256": "c43e89ee6aeff8cbeeb1bb42957cbe6d71866a1aa2ab49f3c77f65de84681d7e"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "4f5f00ef2570bdfa7a991a04fa70bc0988f1e1dbf25bec2b61bd4b98fbeacb01"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "3bfca4870de03cfce87997187213927af4f74fdb54392ec8c2489ac48e35e820"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "44610b20d3438f837ad84c71739dcc15711584719cd3c5f60fc97fa107ae6b49"
+    },
+    {
+      "path": "sdk/ontology/objects/ExciseClassification.ts",
+      "sha256": "2e75a6d12217eb6a20585335c2d0ca92fdbf08b13af0c71f79e7c87299a9f71c"
+    },
+    {
+      "path": "sdk/ontology/objects/FermentationVessel.ts",
+      "sha256": "292c6f1f593e9eaf64da8feea33fee9ac8fede7822e2715f51f9617bed4ff18f"
+    },
+    {
+      "path": "sdk/ontology/objects/MaltingProcess.ts",
+      "sha256": "8a40c8c07212678c35df488473aba9f6c8d6a8dbe6595d9ecf9ab781644f441a"
+    },
+    {
+      "path": "sdk/ontology/objects/ProductionBatch.ts",
+      "sha256": "fa8009e28995a75fd73e93e39ef90b69f23475c5097e0fdf833c6ba0ad0e72a4"
+    },
+    {
+      "path": "sdk/ontology/objects/QualityInspection.ts",
+      "sha256": "14917fc62e5bc6fe9b05b0aa6d9ea9e4112a35253c91750a17d103feca7d9dce"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

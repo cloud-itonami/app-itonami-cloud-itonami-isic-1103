@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-1103
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.maltliquormanufacturingcoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-1103")
+  (:iri-base "https://itonami.cloud/ns/malt-liquor-manufacturing-coordination#")
+
+  (class :malt-liquor-manufacturing-coordination/ProductionBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:malt-liquor-manufacturing-coordination/DomainGovernedArtifact])
+    (:primary-key :malt-liquor-manufacturing-coordination/batchId)
+    (:required [:malt-liquor-manufacturing-coordination/batchId :malt-liquor-manufacturing-coordination/productType :malt-liquor-manufacturing-coordination/grainIntakeDate :malt-liquor-manufacturing-coordination/plannedVolumeLiters :malt-liquor-manufacturing-coordination/actualVolumeLiters :malt-liquor-manufacturing-coordination/status :malt-liquor-manufacturing-coordination/isCompliant])
+    (:invariant "A ProductionBatch.status must never skip stages; every transition must be recorded as an AuditLedgerEntry.")
+    (:meaning "Enforces that a ProductionBatch transitions only through the defined lifecycle: intake → malting → mashing → fermentation → packaging → comp"))
+
+  (class :malt-liquor-manufacturing-coordination/MaltingProcess
+    (:extends [:kotoba/Resource])
+    (:implements [:malt-liquor-manufacturing-coordination/DomainGovernedArtifact])
+    (:primary-key :malt-liquor-manufacturing-coordination/maltingProcessId)
+    (:required [:malt-liquor-manufacturing-coordination/maltingProcessId :malt-liquor-manufacturing-coordination/steepingHours :malt-liquor-manufacturing-coordination/germinationTempCelsius :malt-liquor-manufacturing-coordination/kilningTempCelsius :malt-liquor-manufacturing-coordination/extractYieldPercent :malt-liquor-manufacturing-coordination/startedAt :malt-liquor-manufacturing-coordination/completedAt :malt-liquor-manufacturing-coordination/batchId])
+    (:invariant "Once MaltingProcess.completedAt is set, steepingHours, germinationTempCelsius, and kilningTempCelsius become read-only.")
+    (:meaning "Seals a MaltingProcess once kilning is complete, preventing further parameter changes and locking extract yield measurements."))
+
+  (class :malt-liquor-manufacturing-coordination/FermentationVessel
+    (:extends [:kotoba/Resource])
+    (:implements [:malt-liquor-manufacturing-coordination/DomainGovernedArtifact])
+    (:primary-key :malt-liquor-manufacturing-coordination/vesselId)
+    (:required [:malt-liquor-manufacturing-coordination/vesselId :malt-liquor-manufacturing-coordination/yeastStrain :malt-liquor-manufacturing-coordination/fermentationTempCelsius :malt-liquor-manufacturing-coordination/pressureBar :malt-liquor-manufacturing-coordination/diacetylPpm :malt-liquor-manufacturing-coordination/microbialLoadCfml :malt-liquor-manufacturing-coordination/lastReadingAt :malt-liquor-manufacturing-coordination/batchId])
+    (:invariant "FermentationVessel.diacetylPpm must not exceed 0.15 ppm and microbialLoadCfml must not exceed 5000 CFML without a governor override.")
+    (:meaning "Validates that diacetyl and microbial load readings on a FermentationVessel remain within acceptable bounds; flags out-of-range readings for"))
+
+  (class :malt-liquor-manufacturing-coordination/QualityInspection
+    (:extends [:kotoba/Resource])
+    (:implements [:malt-liquor-manufacturing-coordination/DomainGovernedArtifact])
+    (:primary-key :malt-liquor-manufacturing-coordination/inspectionId)
+    (:required [:malt-liquor-manufacturing-coordination/inspectionId :malt-liquor-manufacturing-coordination/abvPercent :malt-liquor-manufacturing-coordination/ibuValue :malt-liquor-manufacturing-coordination/diacetylPpm :malt-liquor-manufacturing-coordination/microbialLoadCfml :malt-liquor-manufacturing-coordination/extractYieldPercent :malt-liquor-manufacturing-coordination/fillQuantityLiters :malt-liquor-manufacturing-coordination/batchId])
+    (:invariant "ExciseClassification.classifiedAt must be set by an actorId matching a human tax authority identity; autonomous actors are rejected.")
+    (:meaning "Ensures that ExciseClassification records can only be created or modified by human tax authorities, never by autonomous actors."))
+
+  (class :malt-liquor-manufacturing-coordination/ExciseClassification
+    (:extends [:kotoba/Resource])
+    (:implements [:malt-liquor-manufacturing-coordination/DomainGovernedArtifact])
+    (:primary-key :malt-liquor-manufacturing-coordination/classificationId)
+    (:required [:malt-liquor-manufacturing-coordination/classificationId :malt-liquor-manufacturing-coordination/jurisdiction :malt-liquor-manufacturing-coordination/exciseCategory :malt-liquor-manufacturing-coordination/taxRatePercent :malt-liquor-manufacturing-coordination/classifiedAt :malt-liquor-manufacturing-coordination/isFinal :malt-liquor-manufacturing-coordination/batchId])
+    (:invariant "Once an AuditLedgerEntry is persisted, no subsequent action may alter its occurredAt, actorId, outcome, or evidenceHash fields.")
+    (:meaning "Guarantees that AuditLedgerEntry records are append-only and cannot be modified or deleted after creation."))
+
+  (class :malt-liquor-manufacturing-coordination/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:malt-liquor-manufacturing-coordination/DomainGovernedArtifact])
+    (:primary-key :malt-liquor-manufacturing-coordination/ledgerEntryId)
+    (:required [:malt-liquor-manufacturing-coordination/ledgerEntryId :malt-liquor-manufacturing-coordination/actionName :malt-liquor-manufacturing-coordination/actorId :malt-liquor-manufacturing-coordination/occurredAt :malt-liquor-manufacturing-coordination/outcome :malt-liquor-manufacturing-coordination/evidenceHash :malt-liquor-manufacturing-coordination/batchId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An append-only audit ledger entry recording a governed action, its actor, timestamp, and outcome."))
+
+  (relation :malt-liquor-manufacturing-coordination/batchContainsMaltingProcess
+    (:from :malt-liquor-manufacturing-coordination/ProductionBatch)
+    (:to :malt-liquor-manufacturing-coordination/MaltingProcess)
+    (:foreign-key :malt-liquor-manufacturing-coordination/batchId))
+
+  (relation :malt-liquor-manufacturing-coordination/batchFermentedInVessel
+    (:from :malt-liquor-manufacturing-coordination/ProductionBatch)
+    (:to :malt-liquor-manufacturing-coordination/FermentationVessel)
+    (:foreign-key :malt-liquor-manufacturing-coordination/batchId))
+
+  (relation :malt-liquor-manufacturing-coordination/batchHasQualityInspection
+    (:from :malt-liquor-manufacturing-coordination/ProductionBatch)
+    (:to :malt-liquor-manufacturing-coordination/QualityInspection)
+    (:foreign-key :malt-liquor-manufacturing-coordination/batchId))
+
+  (relation :malt-liquor-manufacturing-coordination/batchHasExciseClassification
+    (:from :malt-liquor-manufacturing-coordination/ProductionBatch)
+    (:to :malt-liquor-manufacturing-coordination/ExciseClassification)
+    (:foreign-key :malt-liquor-manufacturing-coordination/batchId))
+
+  (relation :malt-liquor-manufacturing-coordination/actionRecordedInLedger
+    (:from :malt-liquor-manufacturing-coordination/ProductionBatch)
+    (:to :malt-liquor-manufacturing-coordination/AuditLedgerEntry)
+    (:foreign-key :malt-liquor-manufacturing-coordination/batchId))
+
+  (action :malt-liquor-manufacturing-coordination/log-grain-intake
+    (:target :malt-liquor-manufacturing-coordination/ProductionBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records the receipt of raw grain for a new production batch, setting status to intake and capturing the intake timestamp."))
+
+  (action :malt-liquor-manufacturing-coordination/advance-malting-stage
+    (:target :malt-liquor-manufacturing-coordination/MaltingProcess)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a malting process from steeping to germination or from germination to kilning, recording the stage timestamp."))
+
+  (action :malt-liquor-manufacturing-coordination/record-fermentation-reading
+    (:target :malt-liquor-manufacturing-coordination/FermentationVessel)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a sensor reading (temperature, pressure, diacetyl, microbial load) to the fermentation vessel record."))
+
+  (action :malt-liquor-manufacturing-coordination/submit-quality-inspection
+    (:target :malt-liquor-manufacturing-coordination/QualityInspection)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a quality inspection record with ABV, IBU, diacetyl, microbial load, extract yield, and fill quantity measurements."))
+
+  (action :malt-liquor-manufacturing-coordination/classify-excise-category
+    (:target :malt-liquor-manufacturing-coordination/ExciseClassification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns or updates the national/federal excise-tax classification for a batch. Restricted to human tax authorities."))
+
+  (action :malt-liquor-manufacturing-coordination/append-audit-entry
+    (:target :malt-liquor-manufacturing-coordination/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable entry to the audit ledger recording the action, actor, timestamp, outcome, and evidence hash."))
+
+)
