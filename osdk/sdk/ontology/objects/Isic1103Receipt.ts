@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionBatch } from './ProductionBatch.js';
+import type { Isic1103SchemeEntry } from './Isic1103SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,40 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MaltingProcess {
+export namespace Isic1103Receipt {
   export type PropertyKeys =
-    | 'batchId'
-    | 'completedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'extractYieldPercent'
-    | 'germinationTempCelsius'
     | 'governanceStatus'
-    | 'kilningTempCelsius'
-    | 'maltingProcessId'
-    | 'startedAt'
-    | 'steepingHours'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly parentBatch: $SingleLinkAccessor<ProductionBatch>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic1103SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CompletedAt'
-     */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,45 +64,45 @@ export namespace MaltingProcess {
     /**
      *   property status: active
      *
-     *   display name: 'ExtractYieldPercent'
-     */
-    readonly extractYieldPercent: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GerminationTempCelsius'
-     */
-    readonly germinationTempCelsius: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'KilningTempCelsius'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly kilningTempCelsius: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaltingProcessId'
+     *   display name: 'ReceiptId'
      */
-    readonly maltingProcessId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SteepingHours'
+     *   display name: 'RootCid'
      */
-    readonly steepingHours: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,38 +115,44 @@ export namespace MaltingProcess {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MaltingProcess, MaltingProcess.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1103Receipt, Isic1103Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MaltingProcess.Props = keyof MaltingProcess.Props,
-  > = $Osdk.Instance<MaltingProcess, OPTIONS, K>;
+    K extends keyof Isic1103Receipt.Props = keyof Isic1103Receipt.Props,
+  > = $Osdk.Instance<Isic1103Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MaltingProcess.Props = keyof MaltingProcess.Props,
+    K extends keyof Isic1103Receipt.Props = keyof Isic1103Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MaltingProcess extends $ObjectTypeDefinition {
+export interface Isic1103Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MaltingProcess';
-  primaryKeyApiName: 'maltingProcessId';
+  apiName: 'Isic1103Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MaltingProcess.ObjectSet;
-    props: MaltingProcess.Props;
-    linksType: MaltingProcess.Links;
-    strictProps: MaltingProcess.StrictProps;
-    requiredProps: 'maltingProcessId';
-    apiName: 'MaltingProcess';
-    description: 'A malting sub-process record covering steeping, germination, and kilning stages for a given batch.';
-    displayName: 'Malting Process';
+    objectSet: Isic1103Receipt.ObjectSet;
+    props: Isic1103Receipt.Props;
+    linksType: Isic1103Receipt.Links;
+    strictProps: Isic1103Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic1103Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-1103.';
+    displayName: 'ISIC-1103 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -160,30 +160,24 @@ export interface MaltingProcess extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentBatch: $ObjectMetadata.Link<ProductionBatch, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic1103SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'maltingProcessId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CompletedAt'
-       */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,45 +199,45 @@ export interface MaltingProcess extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExtractYieldPercent'
-       */
-      extractYieldPercent: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GerminationTempCelsius'
-       */
-      germinationTempCelsius: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'KilningTempCelsius'
+       *   display name: 'OntologyVerificationState'
        */
-      kilningTempCelsius: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaltingProcessId'
+       *   display name: 'ReceiptId'
        */
-      maltingProcessId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SteepingHours'
+       *   display name: 'RootCid'
        */
-      steepingHours: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -256,22 +250,28 @@ export interface MaltingProcess extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.MaltingProcess';
+    rid: 'ri.Isic1103Receipt';
     status: 'ACTIVE';
-    titleProperty: 'maltingProcessId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MaltingProcess = {
+export const Isic1103Receipt = {
   type: 'object',
-  apiName: 'MaltingProcess',
+  apiName: 'Isic1103Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'maltingProcessId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MaltingProcess',
+    rid: 'ri.Isic1103Receipt',
   },
-} satisfies MaltingProcess & { internalDoNotUseMetadata: { rid: string } } as MaltingProcess;
+} satisfies Isic1103Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic1103Receipt;
