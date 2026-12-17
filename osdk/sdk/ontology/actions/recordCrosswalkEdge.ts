@@ -8,17 +8,17 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace submitQualityInspection {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    abvPercent: {
-      displayName: 'AbvPercent';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
-    batchId: {
-      displayName: 'BatchId';
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -29,11 +29,11 @@ export namespace submitQualityInspection {
       nullable: false;
       type: 'timestamp';
     };
-    diacetylPpm: {
-      displayName: 'DiacetylPpm';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,41 +47,41 @@ export namespace submitQualityInspection {
       nullable: false;
       type: 'string';
     };
-    extractYieldPercent: {
-      displayName: 'ExtractYieldPercent';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
-    fillQuantityLiters: {
-      displayName: 'FillQuantityLiters';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    ibuValue: {
-      displayName: 'IbuValue';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    inspectionId: {
-      displayName: 'InspectionId';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    microbialLoadCfml: {
-      displayName: 'MicrobialLoadCfml';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -98,32 +98,32 @@ export namespace submitQualityInspection {
   };
 
   /**
-   * Creates a quality inspection record with ABV, IBU, diacetyl, microbial load, extract yield, and fill quantity measurements.
+   * Record a verified crosswalk edge from ISIC-1103.
    */
   export interface Params {
-    readonly abvPercent: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly batchId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly diacetylPpm: ActionParam.PrimitiveType<'double'>;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly extractYieldPercent?: ActionParam.PrimitiveType<'double'> | null;
-
-    readonly fillQuantityLiters?: ActionParam.PrimitiveType<'double'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly ibuValue: ActionParam.PrimitiveType<'integer'>;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly inspectionId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly microbialLoadCfml?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +133,70 @@ export namespace submitQualityInspection {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a quality inspection record with ABV, IBU, diacetyl, microbial load, extract yield, and fill quantity measurements.
+     * Record a verified crosswalk edge from ISIC-1103.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: submitQualityInspection.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<submitQualityInspection.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Creates a quality inspection record with ABV, IBU, diacetyl, microbial load, extract yield, and fill quantity measurements.
+ * Record a verified crosswalk edge from ISIC-1103.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} abvPercent
- * @param {ActionParam.PrimitiveType<"string">} [batchId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"double">} diacetylPpm
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"double">} [extractYieldPercent]
- * @param {ActionParam.PrimitiveType<"double">} [fillQuantityLiters]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} ibuValue
- * @param {ActionParam.PrimitiveType<"string">} inspectionId
- * @param {ActionParam.PrimitiveType<"integer">} [microbialLoadCfml]
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface submitQualityInspection extends ActionDefinition<submitQualityInspection.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'submitQualityInspection';
-    description: 'Creates a quality inspection record with ABV, IBU, diacetyl, microbial load, extract yield, and fill quantity measurements.';
-    displayName: 'Submit Quality Inspection';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISIC-1103.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      QualityInspection: {
+      Isic1103CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: submitQualityInspection.ParamsDefinition;
-    rid: 'ri.action.submit-quality-inspection';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'submit-quality-inspection';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: submitQualityInspection.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'submitQualityInspection';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'submit-quality-inspection';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const submitQualityInspection: submitQualityInspection = {
-  apiName: 'submitQualityInspection',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'submit-quality-inspection',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };
